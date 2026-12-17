@@ -1,0 +1,318 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1280" viewBox="0 0 2400 1280" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>Agent RL 训练系统架构与训练流程</title>
+<rect x="0" y="0" width="2400" height="1280" rx="0" fill="#fff" stroke="#fff" stroke-width="1.6" />
+<rect x="12" y="12" width="1424" height="1256" rx="20" fill="#fff" stroke="#104e91" stroke-width="1.6" />
+<rect x="12" y="12" width="1424" height="70" rx="18" fill="#104e91" stroke="#104e91" stroke-width="1.6" />
+<text x="40" y="58" text-anchor="start" font-size="34" font-weight="700" fill="#fff">图 1　Agent RL 训练系统架构与组件关系（职责与调用关系）</text>
+<rect x="1460" y="12" width="928" height="1256" rx="20" fill="#fff" stroke="#104e91" stroke-width="1.6" />
+<rect x="1460" y="12" width="928" height="70" rx="18" fill="#104e91" stroke="#104e91" stroke-width="1.6" />
+<text x="1488" y="58" text-anchor="start" font-size="34" font-weight="700" fill="#fff">图 2　Agent RL 的训练流程（阶段、产出与关键技术）</text>
+<g id="L0">
+<rect x="28" y="104" width="166" height="144" rx="14" fill="#e1efff" stroke="none" stroke-width="1.6" />
+<text x="111" y="150" text-anchor="middle" font-size="20" font-weight="700" fill="#104e91">L0</text>
+<text x="111" y="183" text-anchor="middle" font-size="20" font-weight="700" fill="#104e91">训练控制层</text>
+<text x="111" y="216" text-anchor="middle" font-size="20" font-weight="700" fill="#104e91">（策略与流程）</text>
+<rect x="208" y="104" width="966" height="144" rx="14" fill="#edf5ff" stroke="#71a5e6" stroke-width="1.6" />
+<text x="691" y="140" text-anchor="middle" font-size="26" font-weight="700" fill="#10233e">RL Framework（如 verl / OpenRLHF / TRL）</text>
+<rect x="218" y="155" width="184" height="82" rx="11" fill="#fff" stroke="#71a5e6" stroke-width="1.6" />
+<text x="310" y="188" text-anchor="middle" font-size="19" font-weight="700" fill="#10233e">RL Orchestrator</text>
+<text x="310" y="219" text-anchor="middle" font-size="17" font-weight="500" fill="#10233e">训练流程编排</text>
+<rect x="410" y="155" width="196" height="82" rx="11" fill="#fff" stroke="#71a5e6" stroke-width="1.6" />
+<text x="508" y="188" text-anchor="middle" font-size="19" font-weight="700" fill="#10233e">Rollout Scheduler</text>
+<text x="508" y="219" text-anchor="middle" font-size="17" font-weight="500" fill="#10233e">发起 Rollout</text>
+<rect x="614" y="155" width="188" height="82" rx="11" fill="#fff" stroke="#71a5e6" stroke-width="1.6" />
+<text x="708" y="188" text-anchor="middle" font-size="19" font-weight="700" fill="#10233e">Reward Manager</text>
+<text x="708" y="219" text-anchor="middle" font-size="17" font-weight="500" fill="#10233e">奖励计算</text>
+<rect x="810" y="155" width="162" height="82" rx="11" fill="#fff" stroke="#71a5e6" stroke-width="1.6" />
+<text x="891" y="188" text-anchor="middle" font-size="19" font-weight="700" fill="#10233e">RL Trainer</text>
+<text x="891" y="219" text-anchor="middle" font-size="17" font-weight="500" fill="#10233e">GRPO / PPO 等</text>
+<rect x="980" y="155" width="184" height="82" rx="11" fill="#fff" stroke="#71a5e6" stroke-width="1.6" />
+<text x="1072" y="188" text-anchor="middle" font-size="19" font-weight="700" fill="#10233e">Model Manager</text>
+<text x="1072" y="219" text-anchor="middle" font-size="17" font-weight="500" fill="#10233e">权重管理与分发</text>
+</g>
+<g id="L1">
+<rect x="28" y="308" width="166" height="144" rx="14" fill="#e1efff" stroke="none" stroke-width="1.6" />
+<text x="111" y="354" text-anchor="middle" font-size="20" font-weight="700" fill="#104e91">L1</text>
+<text x="111" y="387" text-anchor="middle" font-size="20" font-weight="700" fill="#104e91">执行编排层</text>
+<text x="111" y="420" text-anchor="middle" font-size="20" font-weight="700" fill="#104e91">（任务与Agent）</text>
+<rect x="208" y="308" width="966" height="144" rx="14" fill="#f3edff" stroke="#a98adf" stroke-width="1.6" />
+<text x="691" y="344" text-anchor="middle" font-size="26" font-weight="700" fill="#10233e">Rollout Worker / Harbor（Agent 执行与管理）</text>
+<rect x="218" y="359" width="177" height="82" rx="11" fill="#fff" stroke="#a98adf" stroke-width="1.6" />
+<text x="306.5" y="392" text-anchor="middle" font-size="19" font-weight="700" fill="#10233e">Task Manager</text>
+<text x="306.5" y="423" text-anchor="middle" font-size="17" font-weight="500" fill="#10233e">任务管理</text>
+<rect x="403" y="359" width="174" height="82" rx="11" fill="#fff" stroke="#a98adf" stroke-width="1.6" />
+<text x="490" y="392" text-anchor="middle" font-size="19" font-weight="700" fill="#10233e">Trial Manager</text>
+<text x="490" y="423" text-anchor="middle" font-size="17" font-weight="500" fill="#10233e">多次采样</text>
+<rect x="585" y="359" width="193" height="82" rx="11" fill="#fff" stroke="#a98adf" stroke-width="1.6" />
+<text x="681.5" y="392" text-anchor="middle" font-size="19" font-weight="700" fill="#10233e">Agent Runtime</text>
+<text x="681.5" y="423" text-anchor="middle" font-size="17" font-weight="500" fill="#10233e">启动与监控 Agent</text>
+<rect x="786" y="359" width="215" height="82" rx="11" fill="#fff" stroke="#a98adf" stroke-width="1.6" />
+<text x="893.5" y="392" text-anchor="middle" font-size="19" font-weight="700" fill="#10233e">Trajectory Collector</text>
+<text x="893.5" y="423" text-anchor="middle" font-size="17" font-weight="500" fill="#10233e">收集轨迹与日志</text>
+<rect x="1009" y="359" width="155" height="82" rx="11" fill="#fff" stroke="#a98adf" stroke-width="1.6" />
+<text x="1086.5" y="392" text-anchor="middle" font-size="19" font-weight="700" fill="#10233e">Verifier</text>
+<text x="1086.5" y="423" text-anchor="middle" font-size="17" font-weight="500" fill="#10233e">结果验证</text>
+</g>
+<path d="M470 253v38" stroke="#104e91" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M470 303l-9 -15h18Z" stroke="#104e91" stroke-width="1" fill="#104e91" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="492" y="285" text-anchor="start" font-size="20" font-weight="600" fill="#104e91">① 发起 Rollout 任务（包含 Task、模型版本、采样数量）</text>
+<path d="M470 457v24" stroke="#6942b0" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M470 493l-9 -15h18Z" stroke="#6942b0" stroke-width="1" fill="#6942b0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M725 791v40" stroke="#008269" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M725 843l-9 -15h18Z" stroke="#008269" stroke-width="1" fill="#008269" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="747" y="824" text-anchor="start" font-size="20" font-weight="600" fill="#008269">② RL Env 通过 E2B SDK 调用执行环境</text>
+<path d="M470 997v34" stroke="#104e91" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M470 1043l-9 -15h18Z" stroke="#104e91" stroke-width="1" fill="#104e91" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="492" y="1027" text-anchor="start" font-size="20" font-weight="600" fill="#104e91">③ 创建或获取 Sandbox（VM），并执行具体动作</text>
+<g id="L2">
+<rect x="28" y="498" width="166" height="288" rx="14" fill="#e1efff" stroke="none" stroke-width="1.6" />
+<text x="111" y="616" text-anchor="middle" font-size="20" font-weight="700" fill="#104e91">L2</text>
+<text x="111" y="649" text-anchor="middle" font-size="20" font-weight="700" fill="#104e91">Agent 执行层</text>
+<text x="111" y="682" text-anchor="middle" font-size="20" font-weight="700" fill="#104e91">（交互逻辑）</text>
+<rect x="208" y="498" width="966" height="288" rx="24" fill="#fbfdff" stroke="#104e91" stroke-width="1.6" stroke-dasharray="8 6"/>
+<text x="691" y="535" text-anchor="middle" font-size="24" font-weight="700" fill="#10233e">一个 Trial 的执行流程（Agent Loop 与 RL Env 的交互）</text>
+<rect x="221" y="596" width="182" height="126" rx="14" fill="#effbff" stroke="#439fc1" stroke-width="1.6" />
+<text x="312" y="630" text-anchor="middle" font-size="20" font-weight="700" fill="#104e91">LLM 推理服务</text>
+<text x="312" y="664" text-anchor="middle" font-size="20" font-weight="700" fill="#104e91">（GPU 集群）</text>
+<text x="312" y="698" text-anchor="middle" font-size="20" font-weight="700" fill="#104e91">vLLM / SGLang</text>
+<path d="M410 659H447M420 651L410 659L420 667M437 651L447 659L437 667" stroke="#104e91" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="454" y="556" width="252" height="209" rx="14" fill="#f2f3ff" stroke="#8185cf" stroke-width="1.6" />
+<text x="580" y="591" text-anchor="middle" font-size="21" font-weight="700" fill="#10233e">Agent Loop</text>
+<text x="580" y="620" text-anchor="middle" font-size="21" font-weight="700" fill="#10233e">（多轮决策与交互）</text>
+<text x="467" y="661" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">• 调用 LLM 生成 Action</text>
+<text x="467" y="695" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">• 调用环境执行 Action</text>
+<text x="467" y="729" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">• 根据 Observation 继续决策</text>
+<rect x="903" y="556" width="257" height="209" rx="14" fill="#effcf6" stroke="#53b78d" stroke-width="1.6" />
+<text x="1032" y="589" text-anchor="middle" font-size="20" font-weight="700" fill="#10233e">RL Env（任务环境）</text>
+<text x="1032" y="617" text-anchor="middle" font-size="20" font-weight="700" fill="#10233e">环境接口与状态管理</text>
+<text x="916" y="650" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">• 提供 reset / step / evaluate</text>
+<text x="916" y="680" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">• 封装具体执行环境</text>
+<text x="916" y="710" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">  （代码、浏览器、工具等）</text>
+<text x="916" y="740" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">• 返回 Observation / Reward</text>
+<path d="M717 637Q804 606 891 637" stroke="#6942b0" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M893 638l-17 -13 -4 17Z" stroke="#6942b0" stroke-width="1" fill="#6942b0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M891 682Q804 713 717 682" stroke="#008269" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M716 681l17 13 4 -17Z" stroke="#008269" stroke-width="1" fill="#008269" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="805" y="580" text-anchor="middle" font-size="21" font-weight="700" fill="#6942b0">Action</text>
+<text x="805" y="605" text-anchor="middle" font-size="16" font-weight="500" fill="#10233e">运行命令、修改文件</text>
+<text x="805" y="729" text-anchor="middle" font-size="21" font-weight="700" fill="#008269">Observation</text>
+<text x="805" y="754" text-anchor="middle" font-size="16" font-weight="500" fill="#10233e">执行结果、程序输出</text>
+</g>
+<g id="L3">
+<rect x="28" y="848" width="166" height="144" rx="14" fill="#e1efff" stroke="none" stroke-width="1.6" />
+<text x="111" y="894" text-anchor="middle" font-size="20" font-weight="700" fill="#104e91">L3</text>
+<text x="111" y="927" text-anchor="middle" font-size="20" font-weight="700" fill="#104e91">Sandbox 服务层</text>
+<text x="111" y="960" text-anchor="middle" font-size="20" font-weight="700" fill="#104e91">（环境管理）</text>
+<rect x="208" y="848" width="966" height="144" rx="14" fill="#edf5ff" stroke="#71a5e6" stroke-width="1.6" />
+<text x="691" y="884" text-anchor="middle" font-size="26" font-weight="700" fill="#10233e">E2B（Sandbox 控制平面）</text>
+<rect x="218" y="899" width="178" height="82" rx="11" fill="#fff" stroke="#71a5e6" stroke-width="1.6" />
+<text x="307" y="932" text-anchor="middle" font-size="19" font-weight="700" fill="#10233e">E2B API / SDK</text>
+<text x="307" y="963" text-anchor="middle" font-size="17" font-weight="500" fill="#10233e">环境创建与访问接口</text>
+<rect x="404" y="899" width="178" height="82" rx="11" fill="#fff" stroke="#71a5e6" stroke-width="1.6" />
+<text x="493" y="932" text-anchor="middle" font-size="19" font-weight="700" fill="#10233e">Scheduler</text>
+<text x="493" y="963" text-anchor="middle" font-size="17" font-weight="500" fill="#10233e">节点选择与资源分配</text>
+<rect x="590" y="899" width="154" height="82" rx="11" fill="#fff" stroke="#71a5e6" stroke-width="1.6" />
+<text x="667" y="932" text-anchor="middle" font-size="19" font-weight="700" fill="#10233e">Sandbox Pool</text>
+<text x="667" y="963" text-anchor="middle" font-size="17" font-weight="500" fill="#10233e">预热 / 复用</text>
+<rect x="752" y="899" width="204" height="82" rx="11" fill="#fff" stroke="#71a5e6" stroke-width="1.6" />
+<text x="854" y="932" text-anchor="middle" font-size="19" font-weight="700" fill="#10233e">Lifecycle Manager</text>
+<text x="854" y="963" text-anchor="middle" font-size="17" font-weight="500" fill="#10233e">创建 / 暂停 / 恢复 / 销毁</text>
+<rect x="964" y="899" width="200" height="82" rx="11" fill="#fff" stroke="#71a5e6" stroke-width="1.6" />
+<text x="1064" y="932" text-anchor="middle" font-size="19" font-weight="700" fill="#10233e">Node Orchestrator</text>
+<text x="1064" y="963" text-anchor="middle" font-size="17" font-weight="500" fill="#10233e">节点上的实例管理</text>
+</g>
+<g id="L4">
+<rect x="28" y="1048" width="166" height="108" rx="14" fill="#e1efff" stroke="none" stroke-width="1.6" />
+<text x="111" y="1076" text-anchor="middle" font-size="20" font-weight="700" fill="#104e91">L4</text>
+<text x="111" y="1109" text-anchor="middle" font-size="20" font-weight="700" fill="#104e91">虚拟化运行层</text>
+<text x="111" y="1142" text-anchor="middle" font-size="20" font-weight="700" fill="#104e91">（执行隔离）</text>
+<rect x="208" y="1048" width="966" height="108" rx="14" fill="#eef2f8" stroke="#91a3bc" stroke-width="1.6" />
+<text x="691" y="1080" text-anchor="middle" font-size="24" font-weight="700" fill="#10233e">Sandbox 运行时（隔离执行环境）</text>
+<rect x="218" y="1093" width="271" height="52" rx="14" fill="#fff" stroke="#b7cfe9" stroke-width="1.6" />
+<text x="353.5" y="1126" text-anchor="middle" font-size="18" font-weight="700" fill="#10233e">Firecracker（主流、轻量）</text>
+<rect x="497" y="1093" width="322" height="52" rx="14" fill="#fff" stroke="#b7cfe9" stroke-width="1.6" />
+<text x="658" y="1126" text-anchor="middle" font-size="18" font-weight="700" fill="#10233e">Cloud Hypervisor（高性能场景）</text>
+<rect x="827" y="1093" width="262" height="52" rx="14" fill="#fff" stroke="#b7cfe9" stroke-width="1.6" />
+<text x="958" y="1126" text-anchor="middle" font-size="18" font-weight="700" fill="#10233e">Kata Containers（容器兼容）</text>
+<rect x="1097" y="1093" width="67" height="52" rx="14" fill="#fff" stroke="#b7cfe9" stroke-width="1.6" />
+<text x="1130.5" y="1126" text-anchor="middle" font-size="18" font-weight="700" fill="#10233e">…</text>
+</g>
+<g id="L5">
+<rect x="28" y="1172" width="166" height="82" rx="14" fill="#e1efff" stroke="none" stroke-width="1.6" />
+<text x="111" y="1204" text-anchor="middle" font-size="20" font-weight="700" fill="#104e91">L5</text>
+<text x="111" y="1237" text-anchor="middle" font-size="20" font-weight="700" fill="#104e91">基础设施层</text>
+<rect x="208" y="1172" width="1212" height="82" rx="14" fill="#f3f6fa" stroke="#91a3bc" stroke-width="1.6" />
+<text x="365" y="1221" text-anchor="middle" font-size="18" font-weight="600" fill="#10233e">GPU 服务器（LLM 推理 / 训练）</text>
+<text x="666" y="1221" text-anchor="middle" font-size="18" font-weight="600" fill="#10233e">CPU 服务器（Agent / Sandbox）</text>
+<path d="M516 1194v38" stroke="#9baec5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="967" y="1221" text-anchor="middle" font-size="18" font-weight="600" fill="#10233e">存储（镜像 / 数据 / 快照）</text>
+<path d="M817 1194v38" stroke="#9baec5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1268" y="1221" text-anchor="middle" font-size="18" font-weight="600" fill="#10233e">网络（集群网络 / 访问控制）</text>
+<path d="M1118 1194v38" stroke="#9baec5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="relationships">
+<rect x="1190" y="104" width="230" height="1052" rx="14" fill="#f5f8fc" stroke="#b7cfe9" stroke-width="1.6" />
+<rect x="1190" y="104" width="230" height="58" rx="14" fill="#104e91" stroke="#104e91" stroke-width="1.6" />
+<text x="1305" y="142" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">关键关系总结</text>
+<text x="1205" y="204" text-anchor="start" font-size="22" font-weight="700" fill="#104e91">✓ RL Framework</text>
+<text x="1205" y="239" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">控制训练全流程，</text>
+<text x="1205" y="268" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">在 Rollout 阶段使用</text>
+<text x="1205" y="297" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">Harbor 执行任务。</text>
+<text x="1205" y="367" text-anchor="start" font-size="22" font-weight="700" fill="#104e91">✓ Harbor</text>
+<text x="1205" y="402" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">管理 Task / Trial，</text>
+<text x="1205" y="431" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">运行 Agent，并通过</text>
+<text x="1205" y="460" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">RL Env 与环境交互。</text>
+<path d="M1206 326h197" stroke="#b7cfe9" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1205" y="530" text-anchor="start" font-size="22" font-weight="700" fill="#104e91">✓ Agent Loop</text>
+<text x="1205" y="565" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">负责多轮交互的决策</text>
+<text x="1205" y="594" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">逻辑，调用 LLM 和</text>
+<text x="1205" y="623" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">环境。</text>
+<path d="M1206 489h197" stroke="#b7cfe9" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1205" y="693" text-anchor="start" font-size="22" font-weight="700" fill="#104e91">✓ RL Env</text>
+<text x="1205" y="728" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">定义环境接口</text>
+<text x="1205" y="757" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">reset / step / evaluate，</text>
+<text x="1205" y="786" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">内部通过 E2B 调用</text>
+<text x="1205" y="815" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">Sandbox。</text>
+<path d="M1206 652h197" stroke="#b7cfe9" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1205" y="880" text-anchor="start" font-size="22" font-weight="700" fill="#104e91">✓ E2B</text>
+<text x="1205" y="915" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">提供 Sandbox 的创建、</text>
+<text x="1205" y="944" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">调度与生命周期管理。</text>
+<path d="M1206 839h197" stroke="#b7cfe9" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1205" y="1018" text-anchor="start" font-size="22" font-weight="700" fill="#104e91">✓ Sandbox</text>
+<text x="1205" y="1053" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">在隔离的 VM 中实际</text>
+<text x="1205" y="1082" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">执行 Agent 的动作，</text>
+<text x="1205" y="1111" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">如运行代码、操作文件。</text>
+<path d="M1206 977h197" stroke="#b7cfe9" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="stage-1">
+<rect x="1510" y="104" width="246" height="144" rx="14" fill="#edf5ff" stroke="#699de1" stroke-width="1.6" />
+<rect x="1763" y="104" width="296" height="144" rx="14" fill="#fcfdff" stroke="#b7cfe9" stroke-width="1.6" />
+<rect x="2066" y="104" width="306" height="144" rx="14" fill="#edf5ff" stroke="#b7cfe9" stroke-width="1.6" />
+<circle cx="1541" cy="176" r="22" fill="#104e91"/>
+<text x="1541" y="184" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">1</text>
+<g transform="translate(1593 176)">
+<path d="M-17 -12a17 6 0 1 0 34 0a17 6 0 1 0 -34 0v24a17 6 0 0 0 34 0v-24M-17 0a17 6 0 0 0 34 0" stroke="#008269" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="1684" y="167" text-anchor="middle" font-size="21" font-weight="700" fill="#10233e">任务准备</text>
+<text x="1684" y="199" text-anchor="middle" font-size="21" font-weight="700" fill="#10233e">(Data &amp; Task)</text>
+<text x="1776" y="151" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">• 构造训练任务（代码修复、</text>
+<text x="1776" y="183" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">  工具使用、通用问答等）</text>
+<text x="1776" y="215" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">• 准备验证脚本 / 评测规则</text>
+<text x="2081" y="131" text-anchor="start" font-size="18" font-weight="700" fill="#104e91">关键技术</text>
+<text x="2081" y="156" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">数据处理、任务构造</text>
+<text x="2081" y="206" text-anchor="start" font-size="18" font-weight="700" fill="#104e91">产出</text>
+<text x="2081" y="232" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">Task Set、Verifier</text>
+<path d="M1633 252v17" stroke="#104e91" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1633 281l-9 -15h18Z" stroke="#104e91" stroke-width="1" fill="#104e91" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="stage-2">
+<rect x="1510" y="285" width="246" height="144" rx="14" fill="#edf5ff" stroke="#699de1" stroke-width="1.6" />
+<rect x="1763" y="285" width="296" height="144" rx="14" fill="#fcfdff" stroke="#b7cfe9" stroke-width="1.6" />
+<rect x="2066" y="285" width="306" height="144" rx="14" fill="#edf5ff" stroke="#b7cfe9" stroke-width="1.6" />
+<circle cx="1541" cy="357" r="22" fill="#104e91"/>
+<text x="1541" y="365" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">2</text>
+<g transform="translate(1593 357)">
+<path d="M-19 -15h38v30h-38ZM-12 -6l7 6 -7 6M1 6h10" stroke="#008269" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="1684" y="332" text-anchor="middle" font-size="21" font-weight="700" fill="#10233e">Rollout /</text>
+<text x="1684" y="364" text-anchor="middle" font-size="21" font-weight="700" fill="#10233e">轨迹采集</text>
+<text x="1684" y="396" text-anchor="middle" font-size="21" font-weight="700" fill="#10233e">（数据生成）</text>
+<text x="1776" y="316" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">• 运行 Agent 生成多条轨迹</text>
+<text x="1776" y="348" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">• 与环境（RL Env）交互获取</text>
+<text x="1776" y="380" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">  Observation</text>
+<text x="1776" y="412" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">• 执行验证得到成功或失败结果</text>
+<text x="2081" y="312" text-anchor="start" font-size="18" font-weight="700" fill="#104e91">关键技术</text>
+<text x="2081" y="337" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">Harbor（任务执行）、E2B（环境）</text>
+<text x="2081" y="361" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">LLM 推理（vLLM / SGLang）</text>
+<text x="2081" y="387" text-anchor="start" font-size="18" font-weight="700" fill="#104e91">产出</text>
+<text x="2081" y="413" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">Trajectory（s, a, o, r）</text>
+<path d="M1633 433v17" stroke="#104e91" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1633 462l-9 -15h18Z" stroke="#104e91" stroke-width="1" fill="#104e91" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="stage-3">
+<rect x="1510" y="466" width="246" height="144" rx="14" fill="#edf5ff" stroke="#699de1" stroke-width="1.6" />
+<rect x="1763" y="466" width="296" height="144" rx="14" fill="#fcfdff" stroke="#b7cfe9" stroke-width="1.6" />
+<rect x="2066" y="466" width="306" height="144" rx="14" fill="#edf5ff" stroke="#b7cfe9" stroke-width="1.6" />
+<circle cx="1541" cy="538" r="22" fill="#104e91"/>
+<text x="1541" y="546" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">3</text>
+<g transform="translate(1593 538)">
+<path d="M0 -20L6 -7L20 -5L10 5L13 19L0 12L-13 19L-10 5L-20 -5L-6 -7Z" stroke="#e99710" stroke-width="3" fill="#ffbb32" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="1684" y="529" text-anchor="middle" font-size="21" font-weight="700" fill="#10233e">Reward 计算</text>
+<text x="1684" y="561" text-anchor="middle" font-size="21" font-weight="700" fill="#10233e">（反馈信号）</text>
+<text x="1776" y="529" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">• 根据任务结果计算奖励</text>
+<text x="1776" y="561" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">• 可结合规则、模型、偏好等</text>
+<text x="2081" y="493" text-anchor="start" font-size="18" font-weight="700" fill="#104e91">关键技术</text>
+<text x="2081" y="518" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">奖励函数设计（规则或模型奖励，</text>
+<text x="2081" y="542" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">如 GPT-RM）、KL 惩罚</text>
+<text x="2081" y="568" text-anchor="start" font-size="18" font-weight="700" fill="#104e91">产出</text>
+<text x="2081" y="594" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">标量奖励 r、优势估计所需数据</text>
+<path d="M1633 614v17" stroke="#104e91" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1633 643l-9 -15h18Z" stroke="#104e91" stroke-width="1" fill="#104e91" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="stage-4">
+<rect x="1510" y="647" width="246" height="144" rx="14" fill="#edf5ff" stroke="#699de1" stroke-width="1.6" />
+<rect x="1763" y="647" width="296" height="144" rx="14" fill="#fcfdff" stroke="#b7cfe9" stroke-width="1.6" />
+<rect x="2066" y="647" width="306" height="144" rx="14" fill="#edf5ff" stroke="#b7cfe9" stroke-width="1.6" />
+<circle cx="1541" cy="719" r="22" fill="#104e91"/>
+<text x="1541" y="727" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">4</text>
+<g transform="translate(1593 719)">
+<path d="M-19 17h39M-16 12V2h6v10M-3 12v-20h6v20M10 12v-30h6v30" stroke="#104e91" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="1684" y="710" text-anchor="middle" font-size="21" font-weight="700" fill="#10233e">优势估计</text>
+<text x="1684" y="742" text-anchor="middle" font-size="21" font-weight="700" fill="#10233e">(Advantage)</text>
+<text x="1776" y="710" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">• 计算每个动作的优势函数 Aₜ</text>
+<text x="1776" y="742" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">• 用于衡量动作相对好坏</text>
+<text x="2081" y="674" text-anchor="start" font-size="18" font-weight="700" fill="#104e91">关键技术</text>
+<text x="2081" y="699" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">GAE（广义优势估计）</text>
+<text x="2081" y="723" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">或 Rejection / Monte Carlo</text>
+<text x="2081" y="749" text-anchor="start" font-size="18" font-weight="700" fill="#104e91">产出</text>
+<text x="2081" y="775" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">Aₜ、训练样本（s, a, r, Aₜ）</text>
+<path d="M1633 795v17" stroke="#104e91" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1633 824l-9 -15h18Z" stroke="#104e91" stroke-width="1" fill="#104e91" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="stage-5">
+<rect x="1510" y="828" width="246" height="144" rx="14" fill="#edf5ff" stroke="#699de1" stroke-width="1.6" />
+<rect x="1763" y="828" width="296" height="144" rx="14" fill="#fcfdff" stroke="#b7cfe9" stroke-width="1.6" />
+<rect x="2066" y="828" width="306" height="144" rx="14" fill="#edf5ff" stroke="#b7cfe9" stroke-width="1.6" />
+<circle cx="1541" cy="900" r="22" fill="#104e91"/>
+<text x="1541" y="908" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">5</text>
+<g transform="translate(1593 900)">
+<path d="M-18 -10H18M-18 0H18M-18 10H18M-9 -14v8M7 -4v8M-4 6v8" stroke="#008269" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="1684" y="891" text-anchor="middle" font-size="21" font-weight="700" fill="#10233e">策略优化</text>
+<text x="1684" y="923" text-anchor="middle" font-size="21" font-weight="700" fill="#10233e">（模型训练）</text>
+<text x="1776" y="891" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">• 使用强化学习算法更新模型</text>
+<text x="1776" y="923" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">• 以奖励最大化为目标</text>
+<text x="2081" y="855" text-anchor="start" font-size="18" font-weight="700" fill="#104e91">关键技术</text>
+<text x="2081" y="880" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">GRPO（群体相对策略优化）、</text>
+<text x="2081" y="904" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">PPO（近端策略优化）、KL 正则</text>
+<text x="2081" y="930" text-anchor="start" font-size="18" font-weight="700" fill="#104e91">产出</text>
+<text x="2081" y="956" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">更新后的策略模型 πθ′</text>
+<path d="M1633 976v17" stroke="#104e91" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1633 1005l-9 -15h18Z" stroke="#104e91" stroke-width="1" fill="#104e91" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="stage-6">
+<rect x="1510" y="1009" width="246" height="144" rx="14" fill="#edf5ff" stroke="#699de1" stroke-width="1.6" />
+<rect x="1763" y="1009" width="296" height="144" rx="14" fill="#fcfdff" stroke="#b7cfe9" stroke-width="1.6" />
+<rect x="2066" y="1009" width="306" height="144" rx="14" fill="#edf5ff" stroke="#b7cfe9" stroke-width="1.6" />
+<circle cx="1541" cy="1081" r="22" fill="#104e91"/>
+<text x="1541" y="1089" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">6</text>
+<g transform="translate(1593 1081)">
+<path d="M-17 -3A17 17 0 0 1 14 -9L15 -17M15 -9H6M17 3A17 17 0 0 1 -14 9L-15 17M-15 9H-6" stroke="#008269" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="1684" y="1072" text-anchor="middle" font-size="21" font-weight="700" fill="#10233e">评估与迭代</text>
+<text x="1684" y="1104" text-anchor="middle" font-size="21" font-weight="700" fill="#10233e">(Evaluation)</text>
+<text x="1776" y="1056" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">• 在验证集上评估模型效果</text>
+<text x="1776" y="1088" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">• 判断是否收敛或达到目标</text>
+<text x="1776" y="1120" text-anchor="start" font-size="18" font-weight="500" fill="#10233e">• 未达目标则进入下一轮 Rollout</text>
+<text x="2081" y="1036" text-anchor="start" font-size="18" font-weight="700" fill="#104e91">关键技术</text>
+<text x="2081" y="1061" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">Evaluator（自动评测）、</text>
+<text x="2081" y="1085" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">指标（Pass@k、成功率等）</text>
+<text x="2081" y="1111" text-anchor="start" font-size="18" font-weight="700" fill="#104e91">产出</text>
+<text x="2081" y="1137" text-anchor="start" font-size="17" font-weight="500" fill="#10233e">评估指标与新的训练轮次</text>
+</g>
+<path d="M2356 1165V1187Q2356 1209 2334 1209H1505Q1483 1209 1483 1187V198Q1483 176 1499 176" stroke="#104e91" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1506 176l-14 -9v18Z" stroke="#104e91" stroke-width="1" fill="#104e91" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1551" y="1179" width="735" height="60" rx="30" fill="#104e91" stroke="#104e91" stroke-width="1.6" />
+<text x="1918" y="1217" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">迭代闭环　 Rollout → Reward → 训练 → 评估 → 下一轮</text>
+</svg>
